@@ -1,0 +1,36 @@
+Add Bottom Navbar that swipes
+
+Added Dark Mode
+
+Added Supabase Storage for loading public images/videos
+
+
+✅ The Fix: Add a “List Public Files” Policy
+
+You’ll fix this in Supabase Dashboard → Storage → Policies.
+
+Do this for both buckets (videos and images):
+
+Click on your “videos” bucket.
+
+Go to Policies → New Policy.
+
+Set:
+
+Name: Allow public read
+Target: storage.objects
+Action: SELECT
+Check using expression:
+
+bucket_id = 'videos'
+
+
+In Roles, select:
+
+anon
+authenticated
+
+
+Save the policy.
+
+Then repeat for the images bucket.

@@ -1,0 +1,56 @@
+ContentView with swiping pages
+
+Dark Mode
+
+Video Placeholders w/shimmer/skeleton loader.
+
+I created SupabaseConfig.plist, a SupabaseManager singleton, MediaModels, MediaService, and a VideoThumbnail component. 
+
+I also updated Home.swift to use a HomeViewModel that fetches media and shows placeholders while loading.
+
+Do these steps next to get it working end-to-end:
+
+1) Install Supabase for iOS (SPM)
+In Xcode, File > Add Packages…
+Enter package URL: https://github.com/supabase-community/supabase-swift
+Choose latest version, add to the CreatorAI target.
+
+2) Configure Supabase keys
+In the Supabase dashboard, copy your Project URL and anon key.
+Open SupabaseConfig.plist and fill SUPABASE_URL and SUPABASE_ANON_KEY.
+
+3) Create public buckets and upload sample files
+
+In Supabase Storage, create buckets:
+videos (Public)
+images (Public)
+
+Inside each bucket, create a public/ folder.
+
+Upload a few videos to videos/public/… and images to images/public/….
+
+Ensure public access is enabled. If using RLS policies instead of full public, we can switch to signed URLs later.
+
+4) Run the app
+
+Build and run. 
+
+The Home view will show placeholders, then load your media.
+
+Images render directly; videos generate thumbnails on-device.
+
+Optional enhancements (tell me which you want):
+
+Use signed URLs with expiration instead of fully public buckets.
+
+Fetch from a media table for richer metadata and curated Featured/New Releases.
+
+Add caching (e.g., URLCache or Nuke) for thumbnails.
+
+Show inline AVPlayer previews on tap, or push to a detail player view.
+
+Add paging and skeleton shimmer with real counts from Supabase.
+
+I finished wiring the Home view and confirming no linter errors. 
+
+If you want, I can implement signed URLs, caching, and a detail player next.
